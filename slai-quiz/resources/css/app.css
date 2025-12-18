@@ -1,0 +1,99 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+/* Capitalize the first letter of common textual elements across the app */
+/* Use ::first-letter so only the first character is uppercased, not every word */
+h1::first-letter,
+h2::first-letter,
+h3::first-letter,
+h4::first-letter,
+h5::first-letter,
+h6::first-letter,
+p::first-letter,
+label::first-letter,
+.btn::first-letter,
+.quiz-title::first-letter,
+.quiz-subtitle::first-letter,
+.quiz-card-title::first-letter,
+.quiz-card-sub::first-letter,
+.question-text::first-letter,
+.option-row span::first-letter,
+.quiz-pill::first-letter,
+.result-score::first-letter,
+.quiz-badge::first-letter {
+    text-transform: uppercase;
+}
+
+/* Quiz modal and layout tweaks */
+.quiz-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0,0,0,0.45);
+    z-index: 80;
+}
+.quiz-modal {
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    width: 360px;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.18);
+}
+
+.quiz-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.quiz-main .question-card {
+    margin-bottom: 18px;
+}
+
+.quiz-side .quiz-summary {
+    background: #fff;
+    padding: 18px;
+    border-radius: 8px;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.06);
+}
+
+.question-index-list {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.q-bubble {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    background: #f2f6fb;
+    color: #333;
+    font-weight: 600;
+}
+
+.q-bubble.answered {
+    background: linear-gradient(90deg, #5b6cff, #2ea0ff);
+    color: white;
+}
+
+.q-bubble.pending {
+    background: #f2f6fb;
+    color: #4a5568;
+}
